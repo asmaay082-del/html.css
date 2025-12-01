@@ -1,0 +1,505 @@
+/* تحديد متغيرات الألوان */
+:root {
+    --main-color: #e91e63; 
+    --hover-color: #ff4081; 
+    --black: #3a3a3a;
+    --light-color: #777;
+    --white: #ffffff;
+    --bg-light: #fef8f8; 
+    --box-shadow: 0 .5rem 1rem rgba(0,0,0,.08);
+    --border-radius: .8rem;
+}
+
+/* تنسيقات عامة (Global Reset) */
+* {
+    font-family: 'Poppins', sans-serif;
+    margin: 0 ;
+    padding: 0 ;
+    box-sizing: border-box;
+    text-decoration: none;
+    outline: none;
+    border: none;
+    transition: all .3s cubic-bezier(.3,0,.5,.9); 
+}
+
+html {
+    font-size: 62.5%; 
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--white);
+    direction: ltr; /* اتجاه من اليسار لليمين */
+}
+
+section {
+    padding: 5rem 9%; 
+}
+
+.heading {
+    text-align: center;
+    font-size: 4rem;
+    color: var(--black);
+    margin-bottom: 5rem;
+    position: relative;
+    font-weight: 700;
+}
+
+.heading::after {
+    content: '';
+    position: absolute;
+    bottom: -1rem;
+    left: 50%; 
+    transform: translateX(-50%); 
+    height: .4rem;
+    width: 8rem;
+    background: var(--main-color);
+    border-radius: .2rem;
+}
+
+.sub-heading {
+    display: block;
+    font-size: 1.8rem;
+    color: var(--light-color);
+    margin-bottom: 1rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 1rem 3rem;
+    font-size: 1.8rem;
+    color: var(--white);
+    background: var(--main-color);
+    border-radius: 5rem; 
+    margin-top: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 .5rem 1rem rgba(233, 30, 99, 0.4);
+}
+
+.btn:hover {
+    background: var(--hover-color);
+    transform: translateY(-.3rem); 
+    box-shadow: 0 .7rem 1.5rem rgba(233, 30, 99, 0.6);
+}
+
+.secondary-btn {
+    background: var(--black);
+    box-shadow: none;
+}
+.secondary-btn:hover {
+    background: var(--light-color);
+    box-shadow: none;
+}
+
+/* ================== 1. شريط التنقل (Header) ================== */
+.header {
+    position: sticky; 
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    padding: 1.5rem 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--box-shadow);
+    z-index: 1000;
+}
+
+.header .logo {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.header .navbar a {
+    font-size: 1.6rem;
+    padding: 0 1.2rem;
+    color: var(--light-color);
+    font-weight: 500;
+}
+
+.header .navbar a:hover {
+    color: var(--main-color);
+}
+
+.header .icons i {
+    font-size: 2.2rem;
+    color: var(--black);
+    margin-right: 2rem; 
+    cursor: pointer;
+}
+
+#menu-btn {
+    font-size: 2.5rem;
+    color: var(--black);
+    cursor: pointer;
+    display: none; 
+}
+
+/* ================== 2. قسم البداية (Home) ================== */
+.home {
+    margin: 50PX;
+    min-height: 100vh;
+    padding-top: 10rem;
+    background: var(--bg-light); 
+}
+
+.home .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 3rem;
+}
+
+.home .content {
+    flex: 1 1 45rem; 
+    text-align: left; 
+}
+
+.home .image {
+    flex: 1 1 45rem; 
+    text-align: right; 
+}
+
+.home .image img {
+    width: 100%;
+    max-width: 50rem;
+    height: auto;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.home .content h1 {
+    font-size: 6rem;
+    color: var(--black);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+}
+
+.home .content h2 {
+    font-size: 3rem;
+    color: var(--main-color);
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+.home .content p {
+    font-size: 1.6rem;
+    color: var(--light-color);
+    line-height: 1.8;
+    padding: 1rem 0;
+}
+
+
+/* ================== 3. قسم من نحن (About Us) ================== */
+.about .row {
+    margin: 50PX;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5rem;
+}
+
+.about .row .image-container {
+    flex: 1 1 40rem;
+    position: relative;
+    order: 2; /* الصورة على اليمين */
+}
+
+.about .row .content {
+    flex: 1 1 50rem;
+    order: 1; /* المحتوى على اليسار */
+    text-align: left; 
+}
+
+.about .row .image-container img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.about .row .image-container .video-text {
+    position: absolute;
+    bottom: 0;
+    left: 0; 
+    right: 0; 
+    background: rgba(0, 0, 0, 0.7);
+    color: var(--white);
+    padding: 1.5rem 0;
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    border-bottom-left-radius: var(--border-radius);
+    border-bottom-right-radius: var(--border-radius);
+}
+
+.about .row .content h2 {
+    font-size: 3.5rem;
+    color: var(--black);
+    padding-bottom: 1rem;
+    font-weight: 700;
+}
+
+.about .row .content p {
+    font-size: 1.6rem;
+    color: var(--light-color);
+    line-height: 1.8;
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+}
+
+
+/* ================== 4. قسم المنتجات (Products) ================== */
+.products {
+    margin: 10PX;
+    background: var(--bg-light);
+}
+
+.products .box-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr)); 
+    gap: 3rem;
+    /* التنسيق للعودة إلى 3 منتجات في الصف الواحد (صفين في المجموع لـ 6 منتجات) */
+
+}
+
+.products .box-container .box {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.products .box-container .box:hover {
+    transform: translateY(-1rem);
+    box-shadow: 0 1rem 2rem rgba(0,0,0,.15);
+}
+
+.products .box-container .box .discount {
+    top: 1.5rem;
+    left: 1.5rem; 
+    right: unset; 
+    padding: .8rem 1.2rem;
+    font-size: 1.8rem;
+    color: var(--white);
+    background: var(--main-color);
+    z-index: 1;
+    border-radius: 5rem;
+    font-weight: 600;
+}
+
+.products .box-container .box img {
+    height: 25rem;
+    width: auto;
+    object-fit: contain;
+    padding: 2rem 0;
+}
+
+.products .box-container .box .content .add-to-cart-btn {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    background: var(--black);
+    color: var(--white);
+    font-size: 1.6rem;
+    border-radius: .5rem;
+    opacity: 0; 
+    transform: translateY(100%);
+}
+
+.products .box-container .box:hover .add-to-cart-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+
+
+/* ================== 6. قسم التواصل (Contact Us) ================== */
+.contact .row {
+    margin: 10PX;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+    align-items: center;
+}
+
+.contact .row form {
+    flex: 1 1 45rem;
+    padding: 4rem;
+    border-radius: var(--border-radius);
+    background: var(--white);
+    box-shadow: var(--box-shadow);
+    order: 1; /* النموذج على اليسار */
+}
+
+/* تنسيق image-contact الجديد ليعرض الصورة كعنصر مباشر */
+.contact .row .image-contact {
+    flex: 1 1 45rem; /* سيحافظ على المرونة ويشارك المساحة */
+    text-align: center; /* لتوسيط الصورة إذا لم تشغل كل المساحة */
+    order: 2; /* لتكون الصورة على اليمين */
+}
+
+/* لا نحتاج لتحديد background هنا بعد الآن */
+.contact .row .image-contact img {
+    max-width: 100%; /* تأكد أن الصورة لا تتجاوز حدود الحاوية */
+    height: auto; /* الحفاظ على نسبة العرض إلى الارتفاع */
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.contact .row form .box-input {
+    width: 100%;
+    padding: 1.5rem;
+    font-size: 1.6rem;
+    color: var(--black);
+    margin: 1.5rem 0;
+    border: .1rem solid rgba(0,0,0,.1);
+    border-radius: .5rem;
+    direction: ltr; 
+}
+
+.contact .row form textarea {
+    height: 15rem;
+    resize: none;
+}
+
+.contact .row form .btn {
+    background: var(--main-color);
+    width: 100%;
+    text-align: center;
+}
+
+/* ================== 7. التذييل (Footer) ================== */
+.footer {
+    margin: 10PX;
+    background: var(--black);
+}
+
+.footer .box-container-footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 2.5rem;
+    text-align: left; 
+}
+
+.footer .box-container-footer .box h3 {
+    font-size: 2.2rem;
+    color: var(--white);
+    padding: 1.5rem 0;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.footer .box-container-footer .box h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0; 
+    right: unset; 
+    height: .3rem;
+    width: 5rem;
+    background: var(--main-color);
+}
+
+
+.footer .box-container-footer .box a,
+.footer .box-container-footer .box span {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--light-color);
+    padding: .8rem 0;
+}
+
+.footer .box-container-footer .box a:hover,
+.footer .box-container-footer .box span i {
+    color: var(--main-color);
+}
+
+.footer .box-container-footer .box span i {
+    margin-right: 1rem; 
+    margin-left: 0;
+}
+
+.footer .credit {
+    text-align: center;
+    font-size: 1.6rem;
+    padding: 2.5rem 0 1.5rem;
+    border-top: .1rem solid rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    margin-top: 3rem;
+}
+
+
+/* ================== استجابة الشاشات الصغيرة (Media Queries) ================== */
+@media (max-width:991px) {
+    html {
+        font-size: 55%;
+    }
+    .header {
+        padding: 1.5rem;
+    }
+    section {
+        padding: 3rem 2rem;
+    }
+}
+
+@media (max-width:768px) {
+    
+    #menu-btn {
+        display: inline-block;
+    }
+    
+    .header .navbar {
+        position: absolute;
+        top: 100%;
+        left: -100%; /* إخفاء القائمة على اليسار */
+        width: 30rem;
+        height: calc(100vh - 9rem);
+        background: var(--white);
+        border-top: .1rem solid rgba(0,0,0,.1);
+        text-align: left; 
+        padding: 2rem;
+    }
+
+    .header .navbar.active {
+        left: 0; /* إظهار القائمة */
+    }
+
+    .header .navbar a {
+        display: block;
+        margin: 1.5rem;
+        font-size: 2rem;
+    }
+
+    /* تغيير الترتيب في الشاشات الصغيرة: الصورة أولاً ثم المحتوى */
+    .home .content {
+        order: 2; 
+    }
+    .home .image {
+        order: 1; 
+    }
+    .about .row .image-container,
+    .about .row .content,
+    .contact .row form,
+    .contact .row .image-contact {
+        order: unset; /* إلغاء الترتيب ليتوافق مع LTR التلقائي في وضع flex-wrap */
+        flex-basis: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width:450px) {
+    html {
+        font-size: 50%;
+    }
+}
